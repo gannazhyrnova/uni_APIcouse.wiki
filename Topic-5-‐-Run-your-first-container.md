@@ -243,7 +243,7 @@ You've learned how to create and execute a container using the Docker CLI.
 
 Next, you'll explore how to identify running and stopped containers and understand the information Docker provides about their state.
 
-**Next:** [[View running and stopped containers](https://chatgpt.com/c/06-View-running-and-stopped-containers)](06-View-running-and-stopped-containers)
+**Next:** [View running and stopped containers](https://github.com/gannazhyrnova/uni_APIcouse/wiki/Topic-6-%E2%80%90-View-running-and-stopped-containers)
 
 ## Related documentation
 
