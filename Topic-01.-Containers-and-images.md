@@ -42,7 +42,7 @@ Follow these instructions to run a container.
 
 2. Specify `welcome-to-docker` in the search input and then select the **Pull** button.
 
-       ![Docker Desktop search results showing the welcome-to-docker image and Pull button](https://docs.docker.com/get-started/docker-concepts/the-basics/images/search-the-docker-image.webp)
+       ![Pull button]("C:\Users\annzh\Downloads\search-the-docker-image.webp")
 
 3. Once the image is successfully pulled, select the **Run** button.
 
