@@ -30,7 +30,7 @@ This page tracks team peer review of the 15 core Docker topics and the additiona
 ## Review register
 
 | Topic | Phase / owner | Reviewer | Review issue | GitHub issue status |
-|---|---|---|---|---|---|
+|---|---|---|---|---|
 | [01 — Containers](https://github.com/gannazhyrnova/uni_APIcouse/wiki/Topic-01.-Containers) | Write · Beatriz | Anna | [#1](https://github.com/gannazhyrnova/uni_APIcouse/issues/1) | Closed — completed | 
 | [02 — Images](https://github.com/gannazhyrnova/uni_APIcouse/wiki/Topic-02.-Images) | Write · Beatriz | Anton | [#2](https://github.com/gannazhyrnova/uni_APIcouse/issues/2) | Closed — completed | 
 | [03 — Containers and virtual machines](https://github.com/gannazhyrnova/uni_APIcouse/wiki/Topic-03.-Containers-and-virtual-machines) | Write · Beatriz | Anton | [#3](https://github.com/gannazhyrnova/uni_APIcouse/issues/3) | Closed — completed | 
