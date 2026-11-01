@@ -42,7 +42,9 @@ Follow these instructions to run a container.
 
 2. Specify `welcome-to-docker` in the search input and then select the **Pull** button.
 
-       ![Pull button]("C:\Users\annzh\Downloads\search-the-docker-image.webp")
+       
+<img width="1534" height="612" alt="image" src="https://github.com/user-attachments/assets/40c2015e-d95e-4ab8-9892-f78293ed2b57" />
+
 
 3. Once the image is successfully pulled, select the **Run** button.
 
