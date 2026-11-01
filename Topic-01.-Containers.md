@@ -10,14 +10,14 @@ How do you ensure the Python (or Node or database) version your app needs isn't 
 
 Enter containers!
 
-What is a container? Simply put, containers are isolated processes for each of your app's components. Each component - the frontend React app, the Python API engine, and the database - runs in its own isolated environment, completely isolated from everything else on your machine. 
+What is a container? Simply put, containers are isolated processes for each of your app's components. Each component runs in an isolated environment. Containers share the kernel of their Docker host and can communicate with other containers or access host resources when configured to do so. 
 
 Here's what makes them awesome. Containers are:
 
-- Self-contained. Each container has everything it needs to function with no reliance on any pre-installed dependencies on the host machine.
-- Isolated. Because containers run in isolation, they have minimal influence on the host and other containers, improving application security.
-- Independent. Each container is independently managed. Deleting one container won't affect any others.
-- Portable. Containers can run anywhere! The container that runs on your development machine will work the same way in a data center or anywhere in the cloud!
+- **Self-contained**. Each container has everything it needs to function with no reliance on any pre-installed dependencies on the host machine.
+- **Isolated**. Because containers run in isolation, they have minimal influence on the host and other containers, improving application security.
+- - **Individually managed.** You can start, stop, and remove containers separately. However, stopping or removing one may affect applications that depend on it.
+- **Portable.** Container images support consistent deployment across compatible environments. Compatibility depends on the operating system, CPU architecture, runtime, and required external resources.
 
 ### Containers versus virtual machines (VMs)
 
@@ -29,12 +29,28 @@ A container is simply an isolated process with all of the files it needs to run.
 >
 > Quite often, you will see containers and VMs used together. For example, in a cloud environment, provisioned machines are typically VMs. However, instead of provisioning one machine to run one application, a VM with a container runtime can run multiple containerized applications, increasing resource utilization and reducing costs.
 
+## Prerequisites
+
+Before you begin:
+
+- Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/) for your operating system and complete its setup.
+- Start Docker Desktop and wait until the Docker Engine is running.
+- Connect to the internet to download the `docker/welcome-to-docker` image from Docker Hub.
+- Make sure port `8080` is available on your computer.
+- Have a web browser ready to open the sample website.
+
+If you use the command-line instructions, open a terminal and run:
+
+    docker version
+
+Confirm that the output includes both **Client** and **Server** information. If the command fails, check that Docker Desktop is running.
+
 
 ## Try it out
 
 In this hands-on, you will see how to run a Docker container using the Docker Desktop GUI.
 
-**Using the GUI**
+###Using the GUI
 
 Follow these instructions to run a container.
 
@@ -72,7 +88,7 @@ When you launch the container, you expose one of its ports on your machine. Thin
 
 For this container, the frontend is accessible on port `8080`. To open the website, select the link in the **Port(s)** column of your container or visit [http://localhost:8080](http://localhost:8080) in your browser.
 
-![Welcome-to-docker container running on host port 8080](https://raw.githubusercontent.com/docker/docs/main/content/get-started/docker-concepts/the-basics/images/view-your-containers.webp)
+![Website served by the running container](https://docs.docker.com/get-started/docker-concepts/the-basics/images/access-the-frontend.webp)
 
 ### Explore your container
 
@@ -98,11 +114,11 @@ The `docker/welcome-to-docker` container continues to run until you stop it.
 
 ![Docker Desktop showing the Stop action for the welcome container](https://docs.docker.com/get-started/docker-concepts/the-basics/images/stop-your-container.webp)
 
-**Using the CLI**
+####Using the CLI
 
 Follow the instructions to run a container using the CLI:
 
-1. Open your CLI terminal and start a container by using the [`docker run`](/reference/cli/docker/container/run/) command:
+1. Open your CLI terminal and start a container by using the [`docker run`](https://docs.docker.com/reference/cli/docker/container/run/) command:
 
     ```console
     $ docker run -d -p 8080:80 docker/welcome-to-docker
@@ -173,3 +189,7 @@ The following links provide additional guidance on containers:
 ## Next steps
 
 Now that you have learned the basics of a Docker container, it's time to learn about Docker images.
+
+## Source
+
+Adapted from Docker’s [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/). Revised for this course project to improve clarity and adapt the content for the GitHub Wiki.
