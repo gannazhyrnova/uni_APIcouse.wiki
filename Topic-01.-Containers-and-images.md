@@ -54,7 +54,7 @@ Follow these instructions to run a container.
 
 6. In the **Host port**, specify `8080`.
 
-    ![A screenshot of Docker Desktop Dashboard showing the container run dialog with welcome-to-docker typed in as the container name and 8080 specified as the port number](/get-started/docker-concepts/the-basics/what-is-a-container/images/run-a-new-container.webp?border=true&w=550&h=400)
+    <img width="2492" height="1402" alt="image" src="https://github.com/user-attachments/assets/a1be7a3f-5636-4ddf-bb36-4a64aca5aa45" />
 
 7. Select **Run** to start your container.
 
@@ -66,11 +66,11 @@ You can view all of your containers by going to the **Containers** view of the D
 
 ![Screenshot of the container view of the Docker Desktop GUI showing the welcome-to-docker container running on the host port 8080](/get-started/docker-concepts/the-basics/what-is-a-container/images/view-your-containers.webp?border=true&w=750&h=600)
 
-This container runs a web server that displays a simple website. When working with more complex projects, you'll run different parts in different containers. For example, you might run a different container for the frontend, backend, and database.
+This container runs a web server that displays a simple website. For more complex projects, you'll run different parts in different containers. For example, you might run separate containers for the frontend, backend, and database.
 
 ### Access the frontend
 
-When you launched the container, you exposed one of the container's ports onto your machine. Think of this as creating configuration to let you connect through the isolated environment of the container. 
+When you launch the container, you expose one of its ports on your machine. Think of this as creating configuration that lets you connect through the container's isolated environment. 
 
 For this container, the frontend is accessible on port `8080`. To open the website, select the link in the **Port(s)** column of your container or visit [http://localhost:8080](http://localhost:8080) in your browser.
 
