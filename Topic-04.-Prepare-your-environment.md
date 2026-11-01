@@ -1,203 +1,192 @@
 # Prepare your environment
 
-Before running your first Docker container, you need to install Docker, check that your system meets the requirements, and verify that the Docker Engine is running.
+Before running your first Docker container, install Docker and verify that Docker Engine is accessible from your terminal.
 
-This guide walks you through preparing your environment on Windows, macOS, or Linux. By the end, you should be able to use Docker commands from your terminal and confirm that your system is ready to run containers.
+This guide uses **Docker Desktop** on Windows, macOS, or Linux. It prepares you to run the **Linux containers** used in the following tutorials.
 
-**Estimated time:** 10–20 minutes, depending on your operating system and system configuration.
+Linux users who choose standalone Docker Engine should follow its separate installation guide. The CLI verification commands below apply to both options.
+
+**Estimated time:** 10–20 minutes if your system already meets the requirements. Additional configuration, downloads, or restarts may take longer.
 
 ## Before you begin
 
 You will need:
 
-- A computer running a supported version of Windows, macOS, or Linux.
+- A computer that meets Docker’s current system requirements.
 - An internet connection to download Docker and container images.
-- Permission to install software on your computer.
-- Access to a terminal, such as PowerShell on Windows or Terminal on macOS and Linux.
-- Basic familiarity with entering commands in a terminal.
+- Permission to install software and make any required system changes.
+- Access to a terminal.
+- Basic familiarity with entering commands.
 
-> **Note:** This guide uses Docker Desktop, which provides Docker Engine, the Docker command-line interface (CLI), and a graphical interface for managing containers. Linux users can also install Docker Engine separately.
+No programming knowledge or project folder is required.
 
-### What are Docker Engine and Docker Desktop?
+### Docker Desktop and Docker Engine
 
-Docker Engine is the technology responsible for building and running containers. It includes a background service, called the *Docker daemon*, that manages Docker objects such as images and containers.
+**Docker Engine** builds and runs containers. Its background service, the Docker daemon, manages images, containers, networks, and volumes.
 
-Docker Desktop is an application that provides a local Docker environment, including Docker Engine and tools for interacting with it.
+**Docker Desktop** provides a local Docker environment, including Docker Engine, the Docker CLI, and a graphical interface.
 
-You can manage containers using either the Docker Desktop interface or commands entered in your terminal.
+On Linux, you can install Docker Engine without Docker Desktop. This alternative does not provide the Docker Desktop interface.
 
-For the following tutorials, you will primarily use the Docker CLI.
+> **Important:** Docker Desktop for Linux and standalone Docker Engine use separate environments. Images and containers created in one are not automatically available in the other.
 
 ## Step 1: Check your system requirements
 
-Before downloading Docker, identify your operating system and check that your computer supports Docker Desktop.
+Open the installation guide for your operating system and review its current requirements.
 
 | Operating system | What to check | Installation guide |
 |---|---|---|
-| Windows | Supported Windows version, compatible processor, sufficient memory, and virtualization support. WSL 2 is recommended for most users. | [Install Docker Desktop on Windows](https://docs.docker.com/desktop/setup/install/windows-install/) |
-| macOS | Supported macOS version and a compatible Apple silicon or Intel processor. | [Install Docker Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/) |
-| Linux | Supported distribution, 64-bit architecture, and virtualization support for Docker Desktop. | [Install Docker Desktop on Linux](https://docs.docker.com/desktop/setup/install/linux/) |
+| Windows | Supported Windows version, processor architecture, memory, and virtualization requirements for your chosen backend. | [Install Docker Desktop on Windows](https://docs.docker.com/desktop/setup/install/windows-install/) |
+| macOS | Supported macOS version, memory, and the correct installer for Apple silicon or Intel. | [Install Docker Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/) |
+| Linux | Supported distributions and architectures, memory, and KVM virtualization requirements for Docker Desktop. | [Install Docker Desktop on Linux](https://docs.docker.com/desktop/setup/install/linux/) |
 
-> **Important:** System requirements can change between Docker Desktop releases. Always consult the installation guide for your operating system before proceeding.
+System requirements can change. Use the linked installation guides as the authoritative source.
 
-### Windows users: What is WSL 2?
+### Windows: Check WSL when using the WSL 2 backend
 
-Windows Subsystem for Linux 2 (WSL 2) allows Linux environments to run on Windows.
+Windows Subsystem for Linux 2 (WSL 2) provides a Linux environment on Windows. Docker Desktop can use it to run Linux containers without requiring you to manage a separate Linux VM yourself.
 
-Docker Desktop can use WSL 2 to run Linux containers without requiring you to manage a separate Linux virtual machine.
-
-To check your installed WSL version, open PowerShell and enter:
+To check the installed WSL software version, open PowerShell and run:
 
 ```powershell
 wsl --version
 ```
 
-If WSL is installed, the command displays version information.
+This command reports the WSL software version. It doesn't indicate whether each installed Linux distribution uses WSL 1 or WSL 2.
 
-If WSL is missing or outdated, follow the [official Docker WSL 2 setup instructions](https://docs.docker.com/desktop/features/wsl/).
+If WSL is missing, outdated, or the command is unavailable, follow the [Docker Desktop WSL 2 setup instructions](https://docs.docker.com/desktop/features/wsl/).
 
-> **Tip:** Hardware virtualization may need to be enabled in your computer's BIOS or UEFI settings. If Docker reports a virtualization error, check your system configuration before continuing.
+> **Note:** These WSL instructions apply when you use the WSL 2 backend. Requirements for other backends are described in the Windows installation guide.
 
-## Step 2: Install Docker Desktop
+You may need to enable hardware virtualization in your computer’s BIOS or UEFI settings.
 
-Once you have confirmed that your system meets the requirements, install Docker Desktop.
+## Step 2: Install and start Docker
 
-1. Open the official [Docker Desktop installation documentation](https://docs.docker.com/desktop/).
-2. Select the installation guide for your operating system.
-3. Download the appropriate installer or package.
-4. Follow the installation instructions for your platform.
-5. Complete any required system configuration, such as enabling WSL 2 on Windows.
-6. Start Docker Desktop.
+### Recommended path: Docker Desktop
 
-On macOS, Docker Desktop is normally installed in the Applications folder.
+1. Open the installation guide for your operating system from Step 1.
+2. Download the installer or package for your platform and processor.
+3. Follow the platform-specific installation instructions.
+4. Complete any required configuration and restart your computer if prompted.
+5. Start Docker Desktop.
+6. Wait until Docker Desktop indicates that Docker Engine is running.
 
-On Windows, you can launch Docker Desktop from the Start menu.
+On Windows, open Docker Desktop from the Start menu. On macOS, open it from Applications. On Linux, follow your distribution's startup instructions.
 
-On Linux, the installation and startup process depends on your distribution.
+**Expected result:** Docker Desktop opens and its engine finishes starting.
 
-**Expected result:** Docker Desktop opens successfully and indicates that the Docker Engine is running.
+> **Windows users:** Use Linux container mode for the following tutorials. If Docker Desktop is using Windows containers, switch to Linux containers.
 
-> **Note for Linux users:** Docker Desktop and Docker Engine are separate installation options. If you prefer to install Docker Engine without Docker Desktop, follow the [Docker Engine installation instructions](https://docs.docker.com/engine/install/).
+### Alternative path: Standalone Docker Engine on Linux
+
+If you choose Docker Engine without Docker Desktop:
+
+1. Follow the [Docker Engine installation instructions](https://docs.docker.com/engine/install/) for your distribution.
+2. Start the Docker service as directed by that guide.
+3. Review the applicable user-access instructions.
+
+You don't need to install or run Docker Desktop for this alternative.
+
+> **Security note:** Adding a user to the `docker` group grants root-level privileges. Review the [Linux post-installation guidance](https://docs.docker.com/engine/install/linux-postinstall/) before changing access permissions.
 
 ## Step 3: Open your terminal
 
-Docker provides a command-line interface (CLI) that allows you to interact with Docker Engine by entering commands.
-
-Open the terminal appropriate for your operating system:
-
-| Operating system | Recommended terminal |
+| Operating system | Terminal |
 |---|---|
-| Windows | PowerShell or Windows Terminal |
+| Windows | PowerShell, directly or through Windows Terminal |
 | macOS | Terminal |
-| Linux | Your distribution's terminal application |
+| Linux | Your distribution’s terminal application |
 
-You do not need to create a project folder or write any code at this stage.
+If you installed Docker Desktop, keep it running during the following steps.
 
-For the next steps, make sure Docker Desktop is running in the background.
+If you installed standalone Docker Engine on Linux, make sure its service is running.
 
 ## Step 4: Verify the Docker CLI installation
 
-In your terminal, enter:
+Run:
 
-```bash
+```console
 docker --version
 ```
 
-This command displays the installed Docker CLI version.
+**Expected result:** The command displays the Docker CLI version and build identifier.
 
-**Example output:**
+This confirms that your terminal can find the CLI. It does not confirm that Docker Engine is running or accessible.
 
-```text
-Docker version 28.x.x, build xxxxxxx
-```
+If the command is not recognized, reopen your terminal and check the installation instructions for your platform.
 
-Your version number and build identifier may differ.
+## Step 5: Verify the connection to Docker Engine
 
-**What does this result mean?**
+Run:
 
-If a version number appears, your terminal can find the Docker CLI.
-
-However, this command only confirms that the CLI is installed. It does not guarantee that Docker Engine is running.
-
-To verify the connection to Docker Engine, continue to the next step.
-
-## Step 5: Verify that Docker Engine is running
-
-Enter:
-
-```bash
+```console
 docker info
 ```
 
-This command displays information about your Docker environment, including the client, server, storage configuration, and available resources.
+**Expected result:** The command returns server information without a connection error.
 
-**Expected result:**
+Look for the `Server` section. Client information alone doesn't confirm a successful connection to the Docker Engine.
 
-The command returns information about both the Docker client and the Docker server.
-
-Look for the `Server` section in the output.
-
-If Docker Engine is running and accessible, this section contains information about the server configuration.
-
-If the command returns an error such as:
+If you receive an error such as:
 
 ```text
 Cannot connect to the Docker daemon
 ```
 
-the Docker CLI cannot communicate with the Docker Engine.
+Check the following:
 
-Check that Docker Desktop is running, wait for the engine to finish starting, and try the command again.
+1. Docker Desktop or the standalone Docker Engine service is running.
+2. The engine has finished starting.
+3. The CLI is configured to connect to the intended Docker environment.
 
-> **Tip:** You can also use `docker version` to display version information for both the client and server. Unlike `docker --version`, it can help you identify whether the server is accessible.
+To view the available Docker contexts and identify the selected one, run:
+
+```console
+docker context ls
+```
+
+The selected context is marked with an asterisk (`*`). Check its endpoint if the CLI appears to be connecting to the wrong environment.
+
+> **Tip:** `docker version` also reports client and server version information. Unlike `docker --version`, it attempts to contact the server.
 
 ## Step 6: Confirm that your environment is ready
 
-Before continuing to the next tutorial, use this checklist to confirm that your Docker environment is correctly configured.
-
-- [ ] My operating system meets Docker's installation requirements.
-- [ ] Docker Desktop or Docker Engine is installed.
+- [ ] My computer meets the requirements for the installation option I selected.
+- [ ] Docker Desktop or standalone Docker Engine is installed.
 - [ ] Docker Engine is running.
-- [ ] I can open a terminal.
-- [ ] The `docker --version` command displays the CLI version.
-- [ ] The `docker info` command returns server information without connection errors.
+- [ ] On Windows, Docker Desktop is using Linux containers.
+- [ ] `docker --version` displays the CLI version.
+- [ ] `docker info` returns server information without connection errors.
+- [ ] The CLI connects to the Docker environment I intend to use.
 
-If all checks pass, your environment is ready for the next tutorial.
+These checks confirm CLI access and engine connectivity. The next tutorial will verify that you can download an image and run a container.
 
 ## Troubleshooting common setup issues
 
-If Docker is not working as expected, use the following table to identify possible causes.
-
 | Problem | Possible cause | What to do |
 |---|---|---|
-| `docker: command not found` | Docker CLI is not installed or is not available in your terminal's PATH. | Confirm the installation, restart your terminal, and check the installation guide for your operating system. |
-| Cannot connect to the Docker daemon | Docker Engine is not running, or the CLI cannot access the configured daemon. | Start Docker Desktop, wait for the engine to initialize, and retry `docker info`. |
-| Docker Desktop does not start on Windows | WSL 2 or virtualization may not be configured correctly. | Check the WSL 2 installation and confirm that virtualization is enabled. |
-| Permission denied when accessing the Docker daemon on Linux | Your user account may not have permission to access the Docker socket. | Review the [Linux post-installation instructions](https://docs.docker.com/engine/install/linux-postinstall/). |
-| Docker Desktop reports insufficient resources | Your computer may not meet the system requirements or have enough resources available. | Review the requirements for your operating system and close unnecessary applications. |
+| The `docker` command is not recognized. | The CLI is missing or unavailable through the terminal’s PATH. | Reopen the terminal and review your installation. |
+| The CLI cannot connect to Docker Engine. | The engine is stopped, still starting, or the CLI targets another environment. | Start the appropriate engine and check `docker context ls`. |
+| Docker Desktop reports a virtualization error. | Required virtualization features are unavailable or disabled. | Review your platform and backend requirements. |
+| Docker Desktop reports a WSL error on Windows. | WSL may be missing, outdated, or incorrectly configured. | Follow the official WSL 2 setup guidance. |
+| Permission is denied when accessing standalone Docker Engine on Linux. | Your account cannot access its Docker socket. | Review the Linux post-installation instructions. Do not change socket permissions indiscriminately. |
+| Expected images or containers are missing on Linux. | The CLI may target a different engine. | Check whether you are using Docker Desktop or standalone Docker Engine. |
+| Docker Desktop reports insufficient resources. | Available resources may not meet its requirements. | Review the platform requirements and resource settings. |
 
-> **Security note:** On Linux, adding a user to the `docker` group grants elevated privileges equivalent to root-level access. Review the security implications before changing user permissions.
+For more help, see [Docker Desktop troubleshooting](https://docs.docker.com/desktop/troubleshoot-and-support/troubleshoot/).
 
-For additional help, consult the [Docker Desktop troubleshooting documentation](https://docs.docker.com/desktop/troubleshoot-and-support/troubleshoot/).
+## Next steps
 
-## What's next?
+Continue to **Run your first container** to download an image, start a container, and verify the result.
 
-Your Docker environment is now ready.
+## Sources
 
-In the next tutorial, **Run your first container**, you will learn how to:
+This article consolidates and adapts Docker’s official installation and troubleshooting guidance for this course project:
 
-1. Download a container image.
-2. Create and start a container.
-3. Understand the output of your first Docker command.
-4. Confirm that the container ran successfully.
-
-**Next:** [Topic 5 - Run your first container](https://github.com/gannazhyrnova/uni_APIcouse/wiki/Topic-5-%E2%80%90-Run-your-first-container)
-
-## Related documentation
-
-- [Docker Desktop overview](https://docs.docker.com/desktop/)
 - [Install Docker Desktop on Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
 - [Install Docker Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
 - [Install Docker Desktop on Linux](https://docs.docker.com/desktop/setup/install/linux/)
+- [Docker Desktop WSL 2 backend](https://docs.docker.com/desktop/features/wsl/)
 - [Docker Engine installation](https://docs.docker.com/engine/install/)
-- [Docker CLI reference](https://docs.docker.com/reference/cli/docker/)
+- [Linux post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/)
+- [Troubleshooting the Docker daemon](https://docs.docker.com/engine/daemon/troubleshoot/)
