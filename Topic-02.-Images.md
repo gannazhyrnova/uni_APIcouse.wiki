@@ -2,7 +2,7 @@
 
 ## Explanation
 
-Seeing as a [container](/get-started/docker-concepts/the-basics/what-is-an-image/what-is-a-container/) is an isolated process, where does it get its files and configuration? How do you share those environments?
+Seeing as a [container](https://github.com/gannazhyrnova/uni_APIcouse/wiki/Topic-01.-Containers) is an isolated process, where does it get its files and configuration? How do you share those environments?
 
 That's where container images come in. A container image is a standardized package that includes all of the files, binaries, libraries, and configurations to run a container.
 
@@ -29,13 +29,24 @@ Docker Hub provides a variety of Docker-supported and endorsed images known as D
 
 For example, [Redis](https://hub.docker.com/_/redis) and [Memcached](https://hub.docker.com/_/memcached) are two popular, ready-to-go Docker Official Images. You can download these images and have these services up and running in a matter of seconds. You can also use base images, like the [Node.js](https://hub.docker.com/_/node) Docker image, as a starting point and add your own files and configurations. For production workloads requiring enhanced security, Docker Hardened Images offer minimal variants of popular images like Node.js, Python, and Go.
 
+## Prerequisites
+
+Before you begin:
+
+- Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/) for your operating system.
+- Start Docker Desktop and wait until the Docker Engine is running.
+- Connect to the internet to search Docker Hub and download images.
+- If you follow the CLI instructions, open a terminal, such as PowerShell on Windows or Terminal on macOS or Linux.
+
+For the CLI exercise, run `docker version` to check your setup. The output should include both **Client** and **Server** information.
+
 ## Try it out
 
-**Using the GUI**
+### Using the GUI
 
 In this hands-on, you will learn how to search for and pull a container image using the Docker Desktop GUI.
 
-### Search for and download an image
+#### Search for and download an image
 
 1. Open the Docker Desktop Dashboard and select the **Images** view in the left-hand navigation menu.
 
@@ -51,7 +62,7 @@ In this hands-on, you will learn how to search for and pull a container image us
 
 4. Select **Pull** to download the image.
 
-### Learn about the image
+#### Learn about the image
 
 Once you have an image downloaded, you can learn several details about it through the GUI or the CLI.
 
@@ -65,11 +76,11 @@ Once you have an image downloaded, you can learn several details about it throug
 
 ![Image details for the docker/welcome-to-docker image](https://docs.docker.com/get-started/docker-concepts/the-basics/images/image-layers.webp)
 
-**Using the CLI**
+### Using the CLI
 
 Follow the instructions to search for and pull a Docker image using the CLI to view its layers.
 
-### Search for and download an image
+#### Search for and download an image
 
 1. Open a terminal and search for images using the [`docker search`](/reference/cli/docker/search/) command:
 
@@ -110,9 +121,11 @@ Follow the instructions to search for and pull a Docker image using the CLI to v
    docker.io/docker/welcome-to-docker:latest
    ```
 
-   Each line represents a different downloaded image layer. Remember, each layer is a set of filesystem changes and provides functionality for the image.
+   Your download output may differ depending on the image version and whether any layers are already available locally.
 
-### Learn about the image
+   The output shows the image tag, download progress for individual layers, the image digest, and the final download status. Each filesystem layer contains changes that contribute to the image’s contents. Remember, each layer is a set of filesystem changes and provides functionality for the image.
+
+#### Learn about the image
 
 1. List your downloaded images using the [`docker image ls`](/reference/cli/docker/image/ls/) command:
 
@@ -127,7 +140,7 @@ Follow the instructions to search for and pull a Docker image using the CLI to v
    docker/welcome-to-docker   latest    eedaff45e3c7   4 months ago   29.7MB
    ```
 
-   The command lists the Docker images currently available on your system. The `docker/welcome-to-docker` image has a total size of approximately 29.7MB.
+   The command lists the images available on your system. The output above is an example; image IDs, creation dates, and sizes may differ by image version and platform.
 
    > **Image size**
    >
@@ -161,7 +174,7 @@ Follow the instructions to search for and pull a Docker image using the CLI to v
    <missing>      5 months ago   /bin/sh -c #(nop) ADD file:ff3112828967e8004…   7.66MB
    ```
 
-   This output shows all the layers, their sizes, and the command used to create each layer.
+   > The output shows the image’s build history, including the instructions used to build it and the size associated with each entry. Some entries describe configuration changes and do not add a filesystem layer.
 
    > **Viewing the full command**
    >
@@ -184,4 +197,8 @@ The following resources will help you learn more about exploring, finding, and b
 
 Now that you have learned the basics of images, it's time to learn about distributing images through registries.
 
-[What is a registry?](/get-started/docker-concepts/the-basics/what-is-an-image/what-is-a-registry)
+[What is a registry?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/)
+
+## Source
+
+Adapted from Docker’s [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/). Revised for this course project.
